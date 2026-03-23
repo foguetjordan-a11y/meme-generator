@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MèmeGen — by Jordan Foguet</title>
+  <meta name="author" content="Jordan Foguet" />
+  <meta name="description" content="Créateur de mèmes en ligne — un projet de Jordan Foguet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-brand">
+      <div class="header-logo">🎭</div>
+      <div class="header-title">
+        <h1>MèmeGen</h1>
+        <p>Créateur de mèmes en ligne</p>
+      </div>
+    </div>
+    <span class="header-badge">by Jordan Foguet</span>
+  </header>
+
+  <div class="app">
+    <main>
+
+      <!-- Panneau de contrôle -->
+      <aside>
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon"></div>
+            <span>Personnalisation</span>
+          </div>
+
+          <div class="controls">
+
+            <!-- Image -->
+            <div class="control-group">
+              <label>Image source</label>
+              <input type="file" id="imageUpload" accept="image/*" />
+              <button id="btnSample">✦ Utiliser une image exemple</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Textes -->
+            <div class="control-group">
+              <label>Texte du haut</label>
+              <input type="text" id="topText" placeholder="TEXTE DU HAUT" maxlength="60" />
+            </div>
+
+            <div class="control-group">
+              <label>Texte du bas</label>
+              <input type="text" id="bottomText" placeholder="TEXTE DU BAS" maxlength="60" />
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Taille -->
+            <div class="control-group">
+              <label>
+                Taille du texte
+                <span class="label-value"><span id="fontSizeValue">40</span>px</span>
+              </label>
+              <input type="range" id="fontSize" min="16" max="80" value="40" />
+            </div>
+
+            <!-- Couleurs -->
+            <div class="color-row">
+              <div class="color-picker-group">
+                <label>Texte</label>
+                <div class="color-picker-wrap">
+                  <input type="color" id="textColor" value="#ffffff" />
+                  <span class="color-hex" id="textColorHex">#ffffff</span>
+                </div>
+              </div>
+              <div class="color-picker-group">
+                <label>Contour</label>
+                <div class="color-picker-wrap">
+                  <input type="color" id="strokeColor" value="#000000" />
+                  <span class="color-hex" id="strokeColorHex">#000000</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Actions -->
+          <div class="actions">
+            <button id="btnDownload" class="btn-primary" disabled>⬇ Télécharger le mème</button>
+            <button id="btnShare" class="btn-share" disabled>↗ Partager</button>
+            <button id="btnSave" class="btn-secondary" disabled>💾 Sauvegarder dans la galerie</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Aperçu canvas -->
+      <section class="preview-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon"></div>
+            <span>Aperçu</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="memeCanvas"></canvas>
+            <div id="placeholder" class="placeholder">
+              <div class="placeholder-icon">📷</div>
+              <p>Importe une image pour commencer</p>
+              <small>JPG, PNG, GIF, WebP supportés</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Galerie -->
+    <section class="gallery-section" id="gallerySection">
+      <div class="gallery-header">
+        <div class="gallery-title">
+          <h2>🖼 Galerie</h2>
+          <span class="gallery-count" id="galleryCount">0</span>
+        </div>
+        <button id="btnClearGallery" class="btn-danger">🗑 Vider</button>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+  </div>
+
+  <!-- Modal partage -->
+  <div id="shareModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h3>↗ Partager le mème</h3>
+      <p class="modal-hint">Télécharge d'abord l'image, puis partage-la sur tes réseaux favoris.</p>
+      <div class="share-buttons">
+        <button id="shareNative" class="share-btn share-native">📤 Partager via l'appareil</button>
+        <a id="shareTwitter" class="share-btn share-twitter" target="_blank" rel="noopener">𝕏 Twitter / X</a>
+        <a id="shareFacebook" class="share-btn share-facebook" target="_blank" rel="noopener">f Facebook</a>
+        <a id="shareWhatsapp" class="share-btn share-whatsapp" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      <button id="closeModal" class="btn-close">✕ Fermer</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>Conçu &amp; développé par <strong>Jordan Foguet</strong></span>
+    <span class="footer-sep">·</span>
+    <span>MèmeGen © 2025</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
